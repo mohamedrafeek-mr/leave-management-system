@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-canvas text-slate font-body antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink;
+  }
+  :focus-visible {
+    outline: 2px solid #0f8b8d;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Signature element: leave-balance ribbon, a segmented progress strip */
+.ribbon-track {
+  @apply relative h-3 w-full rounded-full bg-mist overflow-hidden;
+}
+.ribbon-fill {
+  @apply h-full rounded-full transition-all duration-500;
+  background: linear-gradient(90deg, #0f8b8d 0%, #2e9e5b 100%);
+}
